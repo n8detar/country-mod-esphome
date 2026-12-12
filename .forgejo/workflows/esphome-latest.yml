@@ -13,7 +13,7 @@ jobs:
     runs-on: docker
     timeout-minutes: 120
     container:
-      image: ghcr.io/esphome/esphome:2026.10.2
+      image: ghcr.io/esphome/esphome:2026.11.3
       options: -v forgejo-esphome-cache:/cache
     env:
       PLATFORMIO_CORE_DIR: /cache/platformio

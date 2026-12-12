@@ -3,6 +3,7 @@ esphome:
   name: ci-countrymod
   devices:
     - id: ci_device
+      relation: via
       name: CI Countrymod
 
 esp32:

@@ -10,7 +10,7 @@ jobs:
     runs-on: docker
     timeout-minutes: 90
     container:
-      image: ghcr.io/esphome/esphome:2026.10.2
+      image: ghcr.io/esphome/esphome:2026.11.3
       options: -v forgejo-esphome-cache:/cache
     env:
       PLATFORMIO_CORE_DIR: /cache/platformio
@@ -33,7 +33,7 @@ jobs:
       - name: Pin consistency
         run: |
           cd head
-          test "$(cat ESPHOME_VERSION)" = 2026.10.2
+          test "$(cat ESPHOME_VERSION)" = 2026.11.3
       - name: Unit tests, config and compile (never flash)
         run: |
           cd head
