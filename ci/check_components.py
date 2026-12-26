@@ -65,8 +65,11 @@ def install(version):
     """Install ESPHome `version` into a cached venv and return its CLI command."""
     venv = CACHE / 'venvs' / ('esphome-' + version)
     exe = venv / 'bin' / 'esphome'
+    # The venv is built as *.partial and renamed, so the shebang in bin/esphome is stale: run it as a
+    # module instead. -P keeps the repository out of sys.path, as with the console script.
+    cmd = [str(venv / 'bin' / 'python'), '-P', '-m', 'esphome']
     if exe.exists():
-        return [str(exe)]
+        return cmd
     venv.parent.mkdir(parents=True, exist_ok=True)
     tmp = venv.with_name(venv.name + '.partial')
     run(['rm', '-rf', str(tmp)], 120)
@@ -81,7 +84,7 @@ def install(version):
         print('\n'.join(out.splitlines()[-25:]))
         raise CIError('Could not install ESPHome ' + version)
     os.replace(tmp, venv)
-    return [str(exe)]
+    return cmd
 
 
 def unit_tests():
